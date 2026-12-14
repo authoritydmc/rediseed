@@ -1,6 +1,6 @@
 {
   "name": "rediseed",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Blazing-fast Redis data seeder & loader from CSV, JSON, and line streams for k6 load testing, staging fixtures, and queue populating.",
   "keywords": [
     "redis",
@@ -56,13 +56,13 @@
   },
   "dependencies": {
     "commander": "^12.1.0",
-    "csv-parse": "^5.5.6",
+    "csv-parse": "^7.0.3",
     "ioredis": "^5.4.1",
     "picocolors": "^1.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
-    "tsup": "^8.2.4",
+    "tsup": "^9.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.5.4"
   },

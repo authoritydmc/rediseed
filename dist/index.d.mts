@@ -86,4 +86,5 @@ interface KeyInspection {
  */
 declare function inspectKey(redis: Redis, key: string, sampleCount?: number): Promise<KeyInspection>;
 
-export { type KeyInspection, type ParsedRow, type RedisConnectionOptions, type RedisStructure, type SeedOptions, type SeedResult, createRedisClient, executeSeed, extractRowValue, generateK6Snippet, inspectKey, loadAndParseFile, parseCSV, parseJSONOrJSONL, parseLines, renderTemplate };
+export { createRedisClient, executeSeed, extractRowValue, generateK6Snippet, inspectKey, loadAndParseFile, parseCSV, parseJSONOrJSONL, parseLines, renderTemplate };
+export type { KeyInspection, ParsedRow, RedisConnectionOptions, RedisStructure, SeedOptions, SeedResult };
