@@ -1,11 +1,22 @@
 import { Command } from "commander";
-import picocolors from "picocolors";
+import fs from "fs";
+import path from "path";
+import picocolors from "./utils/colors.js";
 import { loadAndParseFile } from "./loaders/file.js";
 import { createRedisClient } from "./engine/client.js";
 import { executeSeed } from "./engine/seeder.js";
 import { inspectKey } from "./engine/inspector.js";
 import { generateK6Snippet } from "./utils/k6.js";
 import { RedisStructure } from "./types.js";
+
+
+function pkgVersion(): string {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(path.dirname(fs.realpathSync(process.argv[1])), "..", "package.json"), "utf-8")).version;
+  } catch {
+    return "0.0.0";
+  }
+}
 
 async function main() {
   const program = new Command();
@@ -15,7 +26,7 @@ async function main() {
     .description(
       "Blazing-fast Redis data seeder & loader from CSV, JSON, and line streams for k6 load testing & staging fixtures."
     )
-    .version("1.0.0", "-v, --version", "Output current version");
+    .version(pkgVersion(), "-v, --version", "Output current version");
 
   // Global Redis Options
   program

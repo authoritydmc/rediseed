@@ -1,4 +1,4 @@
-import { Redis } from "ioredis";
+import { RespRedis as Redis } from "./resp-client.js";
 import { SeedOptions, SeedResult, ParsedRow } from "../types.js";
 import { renderTemplate, extractRowValue } from "../utils/template.js";
 

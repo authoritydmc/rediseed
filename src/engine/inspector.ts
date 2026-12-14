@@ -1,4 +1,4 @@
-import { Redis } from "ioredis";
+import { RespRedis as Redis } from "./resp-client.js";
 
 export interface KeyInspection {
   key: string;
